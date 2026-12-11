@@ -1,0 +1,8 @@
+{
+  "name": "Valuable Properties",
+  "description": "Premium real estate website for Valuable Properties in Madurai, Tamil Nadu — residential plots, independent homes, villas, farmlands, and commercial properties.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} — {{ project.location }} | Valuable Properties{% endblock %}
+
+{% block content %}
+  <section class="section section--ivory" style="padding-top:26px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'core:home' %}">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="{% url 'projects:list' %}">Our Projects</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ project.title }}</span>
+      </nav>
+
+      <div class="detail-header">
+        <div>
+          <h1 class="page-title">{{ project.title }}</h1>
+          <div class="property-card__location" style="margin-bottom:0;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>{{ project.location }}</span>
+          </div>
+        </div>
+
+        <div class="detail-price-box">
+          <span class="status-badge">{{ project.get_status_display }}</span>
+        </div>
+      </div>
+
+      <div class="detail-layout">
+        <div>
+          <div class="gallery-main" style="margin-bottom:24px;">
+            <img src="{% static project.image_path %}" alt="{{ project.title }}" />
+          </div>
+
+          <div class="detail-card">
+            <h2 class="detail-card__title">Project Overview</h2>
+            <p style="color:var(--text-secondary);margin:0;line-height:1.7;">{{ project.overview }}</p>
+          </div>
+
+          {% if project.highlights_list %}
+            <div class="detail-card">
+              <h2 class="detail-card__title">Development Highlights</h2>
+              <ul class="features-checklist">
+                {% for h in project.highlights_list %}
+                  <li>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>{{ h }}</span>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+        </div>
+
+        <aside class="enquiry-panel" aria-label="Enquire About This Project">
+          <h2 class="enquiry-panel__title">Enquire About {{ project.title }}</h2>
+          {% if enquiry_submitted %}
+            <div class="alert alert-success">
+              Thank you! Your enquiry for <strong>{{ project.title }}</strong> has been saved.
+            </div>
+          {% endif %}
+          <form method="post" data-ajax-enquiry="true" novalidate>
+            {% csrf_token %}
+            {{ form.website }}
+            <div class="form-status-box"></div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="{{ form.name.id_for_label }}" class="form-label">Your Name *</label>
+              <input type="text" name="name" id="{{ form.name.id_for_label }}" value="{{ form.name.value|default:'' }}" class="form-control" placeholder="Enter your name" required />
+            </div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="{{ form.phone.id_for_label }}" class="form-label">Phone Number *</label>
+              <input type="tel" name="phone" id="{{ form.phone.id_for_label }}" value="{{ form.phone.value|default:'' }}" class="form-control" placeholder="+91 98765 43210" required />
+            </div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label for="{{ form.interest.id_for_label }}" class="form-label">Project Interest *</label>
+              <input type="text" name="interest" id="{{ form.interest.id_for_label }}" value="{{ form.interest.value|default:'' }}" class="form-control" readonly />
+            </div>
+
+            <div class="form-group" style="margin-bottom:16px;">
+              <label for="{{ form.message.id_for_label }}" class="form-label">Your Message</label>
+              <textarea name="message" id="{{ form.message.id_for_label }}" class="form-control" rows="3" placeholder="Tell us your preferred plot size or site visit date...">{{ form.message.value|default:'' }}</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;margin-bottom:10px;">
+              <span>Request Brochure &amp; Visit</span>
+            </button>
+          </form>
+
+          <a href="https://wa.me/{{ company.whatsapp_digits }}?text={{ project.whatsapp_message|urlencode }}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp-inline">
+            <span>Chat on WhatsApp</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+{% endblock %}

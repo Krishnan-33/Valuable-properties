@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us — Valuable Properties | Madurai{% endblock %}
+
+{% block content %}
+  <section class="page-hero-band">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'core:home' %}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>About Us</span>
+      </nav>
+      <h1 class="page-title">About Us</h1>
+      <p class="page-subtitle">A local real-estate partner you can trust.</p>
+    </div>
+  </section>
+
+  <!-- Our Story Split -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="split-grid">
+        <div class="split-media reveal is-revealed">
+          <img src="{% static 'images/commercial-building.jpg' %}" alt="Modern real estate architecture in Madurai" />
+        </div>
+
+        <div class="split-copy reveal is-revealed">
+          <h2 class="section-title">Our Story</h2>
+          <p>
+            Valuable Properties is a Madurai-based real-estate company committed to helping individuals and families find the right property &mdash; whether it&rsquo;s a home, a plot, farmland or an investment opportunity.
+          </p>
+          <p>
+            With a clear focus on trust, transparency and customer satisfaction, we offer personalised guidance and end-to-end support throughout your property journey.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Values -->
+  <section class="section section--ivory">
+    <div class="container">
+      <div class="section-header section-header--center">
+        <h2 class="section-title">Our Values</h2>
+      </div>
+
+      <div class="values-grid">
+        {% for val in values %}
+          <article class="value-card reveal">
+            <div class="value-card__icon" aria-hidden="true">
+              {% if val.icon == 'shield' %}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              {% elif val.icon == 'heart' %}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              {% elif val.icon == 'map' %}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              {% else %}
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              {% endif %}
+            </div>
+            <h3 class="value-card__title">{{ val.title }}</h3>
+            <p class="value-card__desc">{{ val.description }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Contact CTA Banner -->
+  <section class="section section--white" style="padding-top:44px;padding-bottom:68px;">
+    <div class="container">
+      <div class="about-cta-banner reveal">
+        <img src="{% static 'images/hero-living-room.jpg' %}" alt="Warm contemporary interior" loading="lazy" />
+        <div class="about-cta-banner__content">
+          <h2 class="section-title" style="color:#FFFFFF;margin-bottom:18px;">
+            Let&rsquo;s build your property plans together.
+          </h2>
+          <a href="{% url 'enquiries:contact' %}" class="btn btn-primary">
+            <span>Talk to Our Team</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

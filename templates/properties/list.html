@@ -1,0 +1,198 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Properties in Madurai — Valuable Properties{% endblock %}
+
+{% block content %}
+  <section class="page-hero-band">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'core:home' %}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Properties</span>
+      </nav>
+      <h1 class="page-title">Properties</h1>
+      <p class="page-subtitle">Explore a wide range of property opportunities in Madurai.</p>
+    </div>
+  </section>
+
+  <section class="section section--ivory" style="padding-top:32px;">
+    <div class="container">
+      <!-- Top Horizontal Search Bar -->
+      <form action="{% url 'properties:list' %}" method="get" class="listing-search-bar" role="search">
+        <div class="form-group">
+          <label for="top-type" class="form-label">Property Type</label>
+          <select id="top-type" name="property_type" class="form-control">
+            <option value="">All Types</option>
+            {% for cat in category_filters %}
+              <option value="{{ cat.value }}" {% if cat.value in selected_types %}selected{% endif %}>{{ cat.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="top-loc" class="form-label">Location</label>
+          <select id="top-loc" name="location" class="form-control">
+            <option value="">All Locations</option>
+            {% for loc in location_filters %}
+              <option value="{{ loc.value }}" {% if loc.value in selected_locations %}selected{% endif %}>{{ loc.label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="top-budget" class="form-label">Budget</label>
+          <select id="top-budget" name="budget" class="form-control">
+            <option value="">Any Budget</option>
+            {% for val, label in budget_choices %}
+              <option value="{{ val }}" {% if selected_budget == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          <span>Search</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </button>
+      </form>
+
+      <div class="listing-layout">
+        <!-- Sidebar Filters -->
+        <aside id="filter-sidebar" class="filter-sidebar" aria-label="Filter Properties">
+          <div class="filter-sidebar__header">
+            <h2 class="filter-sidebar__title">Filter Properties</h2>
+            {% if has_active_filters %}
+              <a href="{% url 'properties:list' %}" style="font-size:0.8rem;color:var(--accent-copper);font-weight:600;">Clear All</a>
+            {% endif %}
+          </div>
+
+          <form action="{% url 'properties:list' %}" method="get">
+            {% if sort_by %}
+              <input type="hidden" name="sort" value="{{ sort_by }}" />
+            {% endif %}
+
+            <div class="filter-group">
+              <h3 class="filter-group__title">Property Type</h3>
+              {% for cat in category_filters %}
+                <label class="filter-option">
+                  <span class="filter-option__left">
+                    <input type="checkbox" name="property_type" value="{{ cat.value }}" {% if cat.value in selected_types %}checked{% endif %} />
+                    <span>{{ cat.label }}</span>
+                  </span>
+                  <span class="filter-option__count">({{ cat.count }})</span>
+                </label>
+              {% endfor %}
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-group__title">Location</h3>
+              {% for loc in location_filters %}
+                <label class="filter-option">
+                  <span class="filter-option__left">
+                    <input type="checkbox" name="location" value="{{ loc.value }}" {% if loc.value in selected_locations %}checked{% endif %} />
+                    <span>{{ loc.label }}</span>
+                  </span>
+                  <span class="filter-option__count">({{ loc.count }})</span>
+                </label>
+              {% endfor %}
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-group__title">Budget</h3>
+              <label class="filter-option">
+                <span class="filter-option__left">
+                  <input type="radio" name="budget" value="" {% if not selected_budget %}checked{% endif %} />
+                  <span>Any Budget</span>
+                </span>
+              </label>
+              {% for val, label in budget_choices %}
+                <label class="filter-option">
+                  <span class="filter-option__left">
+                    <input type="radio" name="budget" value="{{ val }}" {% if selected_budget == val %}checked{% endif %} />
+                    <span>{{ label }}</span>
+                  </span>
+                </label>
+              {% endfor %}
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-group__title">Bedrooms</h3>
+              <select name="bedrooms" class="form-control" aria-label="Bedrooms filter">
+                <option value="">Any</option>
+                <option value="2" {% if selected_bedrooms == '2' %}selected{% endif %}>2 BHK</option>
+                <option value="3" {% if selected_bedrooms == '3' %}selected{% endif %}>3 BHK</option>
+                <option value="4" {% if selected_bedrooms == '4' %}selected{% endif %}>4+ BHK</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <h3 class="filter-group__title">Area (sq.ft)</h3>
+              <select name="area" class="form-control" aria-label="Area filter">
+                <option value="">Any Area</option>
+                <option value="under_1500" {% if selected_area == 'under_1500' %}selected{% endif %}>Under 1,500 sq.ft</option>
+                <option value="1500_2500" {% if selected_area == '1500_2500' %}selected{% endif %}>1,500 – 2,500 sq.ft</option>
+                <option value="above_2500" {% if selected_area == 'above_2500' %}selected{% endif %}>Above 2,500 sq.ft</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%;">Apply Filters</button>
+          </form>
+        </aside>
+
+        <!-- Main Results Column -->
+        <div>
+          <div class="listing-toolbar">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <button type="button" id="mobile-filter-btn" class="btn btn-light mobile-filter-btn" aria-expanded="false" aria-controls="filter-sidebar" style="border-color:var(--border-warm);">
+                Filters
+              </button>
+              <span class="results-count">{{ total_count }} Propert{{ total_count|pluralize:"y,ies" }} Found</span>
+            </div>
+
+            <form method="get" style="display:flex;align-items:center;gap:10px;">
+              {% for t in selected_types %}<input type="hidden" name="property_type" value="{{ t }}" />{% endfor %}
+              {% for l in selected_locations %}<input type="hidden" name="location" value="{{ l }}" />{% endfor %}
+              {% if selected_budget %}<input type="hidden" name="budget" value="{{ selected_budget }}" />{% endif %}
+              {% if selected_bedrooms %}<input type="hidden" name="bedrooms" value="{{ selected_bedrooms }}" />{% endif %}
+              {% if selected_area %}<input type="hidden" name="area" value="{{ selected_area }}" />{% endif %}
+              <label for="sort-select" class="form-label" style="margin:0;white-space:nowrap;">Sort By:</label>
+              <select id="sort-select" name="sort" class="form-control" style="min-width:170px;" onchange="this.form.submit()">
+                <option value="latest" {% if sort_by == 'latest' %}selected{% endif %}>Latest</option>
+                <option value="price_asc" {% if sort_by == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                <option value="price_desc" {% if sort_by == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+              </select>
+            </form>
+          </div>
+
+          {% if page_obj.object_list %}
+            <div class="properties-grid-2">
+              {% for property in page_obj %}
+                {% include 'partials/property_card.html' with property=property %}
+              {% endfor %}
+            </div>
+
+            {% if page_obj.paginator.num_pages > 1 %}
+              <nav class="pagination" aria-label="Property pagination">
+                {% if page_obj.has_previous %}
+                  <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.previous_page_number }}" class="pagination__link" aria-label="Previous page">&lsaquo;</a>
+                {% endif %}
+                {% for num in page_obj.paginator.page_range %}
+                  <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ num }}" class="pagination__link {% if page_obj.number == num %}is-active{% endif %}">{{ num }}</a>
+                {% endfor %}
+                {% if page_obj.has_next %}
+                  <a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page_obj.next_page_number }}" class="pagination__link" aria-label="Next page">&rsaquo;</a>
+                {% endif %}
+              </nav>
+            {% endif %}
+          {% else %}
+            <div class="detail-card" style="text-align:center;padding:48px 24px;">
+              <h2 class="section-title" style="font-size:1.4rem;margin-bottom:10px;">No matching properties found</h2>
+              <p style="color:var(--text-muted);margin-bottom:20px;">Try adjusting your selected filters or browse all Madurai listings.</p>
+              <a href="{% url 'properties:list' %}" class="btn btn-primary">Reset Filters</a>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}

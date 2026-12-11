@@ -1,0 +1,49 @@
+{% load static %}
+<div class="top-info-bar">
+  <div class="container top-info-bar__inner">
+    <span class="top-info-bar__text">{{ company.topbar_text }}</span>
+    <a href="tel:{{ company.phone|cut:' ' }}" class="top-info-bar__phone" aria-label="Call {{ company.phone }}">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      <span>{{ company.phone }}</span>
+    </a>
+  </div>
+</div>
+
+<header id="site-header" class="site-header">
+  <div class="container site-header__inner">
+    <a href="{% url 'core:home' %}" class="site-logo" aria-label="Valuable Properties Home">
+      <img src="{% static 'images/logo.png' %}" alt="Valuable Properties — Building Dreams, Creating Value" />
+    </a>
+
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <a href="{% url 'core:home' %}" class="main-nav__link {% if active_nav == 'home' %}is-active{% endif %}">Home</a>
+      <a href="{% url 'core:about' %}" class="main-nav__link {% if active_nav == 'about' %}is-active{% endif %}">About Us</a>
+      <a href="{% url 'properties:list' %}" class="main-nav__link {% if active_nav == 'properties' %}is-active{% endif %}">Properties</a>
+      <a href="{% url 'projects:list' %}" class="main-nav__link {% if active_nav == 'projects' %}is-active{% endif %}">Our Projects</a>
+      <a href="{% url 'enquiries:contact' %}" class="main-nav__link {% if active_nav == 'contact' %}is-active{% endif %}">Contact</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href="{% url 'enquiries:contact' %}" class="btn btn-primary site-header__cta">
+        <span>Enquire Now</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+      <button type="button" id="mobile-menu-toggle" class="mobile-menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-drawer__links">
+      <a href="{% url 'core:home' %}" class="mobile-drawer__link {% if active_nav == 'home' %}is-active{% endif %}">Home</a>
+      <a href="{% url 'core:about' %}" class="mobile-drawer__link {% if active_nav == 'about' %}is-active{% endif %}">About Us</a>
+      <a href="{% url 'properties:list' %}" class="mobile-drawer__link {% if active_nav == 'properties' %}is-active{% endif %}">Properties</a>
+      <a href="{% url 'projects:list' %}" class="mobile-drawer__link {% if active_nav == 'projects' %}is-active{% endif %}">Our Projects</a>
+      <a href="{% url 'enquiries:contact' %}" class="mobile-drawer__link {% if active_nav == 'contact' %}is-active{% endif %}">Contact</a>
+    </div>
+    <a href="{% url 'enquiries:contact' %}" class="btn btn-primary" style="width:100%;">
+      <span>Enquire Now</span>
+    </a>
+  </div>
+</header>

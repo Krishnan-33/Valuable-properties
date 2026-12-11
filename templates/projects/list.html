@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Our Projects — Valuable Properties | Madurai{% endblock %}
+
+{% block content %}
+  <section class="page-hero-band">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="{% url 'core:home' %}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Our Projects</span>
+      </nav>
+      <h1 class="page-title">Our Projects</h1>
+      <p class="page-subtitle">Our developments are designed for comfortable living and long-term value.</p>
+    </div>
+  </section>
+
+  <section class="section section--ivory" style="padding-top:34px;">
+    <div class="container">
+      <div class="project-tabs" role="tablist" aria-label="Filter projects by status">
+        <a href="{% url 'projects:list' %}" class="project-tab {% if status_filter == 'all' %}is-active{% endif %}">
+          All Projects ({{ all_count }})
+        </a>
+        <a href="{% url 'projects:list' %}?status=ongoing" class="project-tab {% if status_filter == 'ongoing' %}is-active{% endif %}">
+          Ongoing ({{ ongoing_count }})
+        </a>
+        <a href="{% url 'projects:list' %}?status=completed" class="project-tab {% if status_filter == 'completed' %}is-active{% endif %}">
+          Completed ({{ completed_count }})
+        </a>
+        <a href="{% url 'projects:list' %}?status=upcoming" class="project-tab {% if status_filter == 'upcoming' %}is-active{% endif %}">
+          Upcoming ({{ upcoming_count }})
+        </a>
+      </div>
+
+      <div class="properties-grid-3">
+        {% for project in projects %}
+          {% include 'partials/project_card.html' with project=project %}
+        {% empty %}
+          <div class="detail-card" style="grid-column:1 / -1;text-align:center;">
+            <p style="margin:0;color:var(--text-muted);">No projects found under this status.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endblock %}
