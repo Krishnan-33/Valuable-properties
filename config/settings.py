@@ -36,6 +36,12 @@ if os.environ.get('CSRF_TRUSTED_ORIGINS'):
         o.strip() for o in os.environ['CSRF_TRUSTED_ORIGINS'].split(',') if o.strip()
     )
 
+# Render: trust the site's own public address
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '').strip()
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
+    
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 USE_X_FORWARDED_HOST = True
 
